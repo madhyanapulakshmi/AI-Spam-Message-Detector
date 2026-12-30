@@ -1,30 +1,23 @@
 
-import gradio as gr
+import streamlit as st
 import joblib
 
-# Load trained model and vectorizer
 model = joblib.load("spam_model.pkl")
 vectorizer = joblib.load("vectorizer.pkl")
 
-def detect_spam(message):
-    if not message.strip():
-        return "Please enter a message."
+st.title("AI Spam Message Detector")
+st.write("Check whether your message is Spam or Not Spam.")
 
-    text = vectorizer.transform([message])
-    prediction = model.predict(text)
+message = st.text_area("Enter your message:")
 
-    if prediction[0] == "spam":
-        return "This is a SPAM message!"
+if st.button("Check Message"):
+    if message.strip():
+        text = vectorizer.transform([message])
+        prediction = model.predict(text)
+
+        if prediction[0] == "spam":
+            st.error("This is a SPAM message!")
+        else:
+            st.success("This is NOT a SPAM message!")
     else:
-        return "This is NOT a SPAM message!"
-
-app = gr.Interface(
-    fn=detect_spam,
-    inputs=gr.Textbox(label="Enter your message"),
-    outputs=gr.Textbox(label="Prediction"),
-    title="AI Spam Message Detector",
-    description="Enter a message to check whether it is Spam or Not Spam."
-)
-
-if __name__ == "__main__":
-    app.launch(server_name="0.0.0.0", server_port=7860)
+        st.warning("Please enter a message.")
