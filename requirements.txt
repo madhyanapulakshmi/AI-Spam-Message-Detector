@@ -1,5 +1,4 @@
-
-gradio
+streamlit
 scikit-learn
 joblib
 numpy
