@@ -1,4 +1,6 @@
 
-streamlit
-pandas
+gradio
 scikit-learn
+joblib
+numpy
+pandas
